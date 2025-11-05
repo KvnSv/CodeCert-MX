@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CodeCert MX — Inicio</title>
+  <link rel="icon" href="images/favicon.ico">
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="brand">
+      <img src="images/logo.png" alt="logo" class="logo">
+      <div>
+        <h1>CodeCert MX</h1>
+        <p class="slogan">Certifica tu talento hoy</p>
+      </div>
+    </div>
+    <nav class="menu">
+      <a href="index.html" class="active">Inicio</a>
+      <a href="certificaciones.html">Certificaciones</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="nosotros.html">Nosotros</a>
+    </nav>
+    <div class="auth-box">
+      <span>Usuario: <strong id="userTag">Invitado</strong></span>
+      <button id="btnLogin" class="btn">Login</button>
+      <button id="btnLogout" class="btn outline hidden">Logout</button>
+      <a class="social" href="https://www.instagram.com/codecertmx/" target="_blank" rel="noreferrer">IG</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" style="
+    background-image:
+      linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
+      url('images/hero.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  ">
+    <div class="hero-content">
+      <h2>Impulsa tu carrera con certificaciones prácticas</h2>
+      <p>Exámenes en tiempo real, constancia en PDF y retroalimentación inmediata.</p>
+      <a class="btn" href="certificaciones.html">Ver certificaciones</a>
+    </div>
+  </section>
+
+  <section class="grid-3 container">
+    <article class="card">
+      <h3>Exámenes serios</h3>
+      <p>Preguntas diseñadas para evaluar habilidades reales en programación.</p>
+    </article>
+    <article class="card">
+      <h3>Certificado oficial</h3>
+      <p>Aprueba y descarga tu constancia en PDF con firmas y logotipos.</p>
+    </article>
+    <article class="card">
+      <h3>Proceso simple</h3>
+      <p>Login, pago simulado, 8 preguntas aleatorias y resultado inmediato.</p>
+    </article>
+  </section>
+
+  <footer class="site-footer">
+    <p>© 2025 CodeCert MX. Aguascalientes, MX.</p>
+  </footer>
+
+  <script type="module">
+    import { renderAuthUI, openLoginModal, doLogout } from "./js/auth.js";
+    renderAuthUI();
+    document.getElementById("btnLogin").addEventListener("click", openLoginModal);
+    document.getElementById("btnLogout").addEventListener("click", doLogout);
+  </script>
+</body>
+</html>

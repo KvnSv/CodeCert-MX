@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Examen — CodeCert MX</title>
+  <link rel="icon" href="images/favicon.ico">
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class="bg-exam">
+  <header class="site-header glass">
+    <div class="brand">
+      <img src="images/logo.png" alt="logo" class="logo">
+      <div>
+        <h1>CodeCert MX</h1>
+        <p class="slogan">Certifica tu talento hoy</p>
+      </div>
+    </div>
+    <nav class="menu">
+      <a href="index.html">Inicio</a>
+      <a href="certificaciones.html">Certificaciones</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="nosotros.html">Nosotros</a>
+    </nav>
+    <div class="auth-box">
+      <span>Usuario: <strong id="userTag">Invitado</strong></span>
+      <button id="btnLogin" class="btn">Login</button>
+      <button id="btnLogout" class="btn outline hidden">Logout</button>
+      <span class="timer">⏱ <strong id="timer">--:--</strong></span>
+    </div>
+  </header>
+
+  <main class="container exam-grid">
+    <!-- Sidebar -->
+    <aside class="exam-sidebar">
+      <div class="panel card">
+        <h3>Información</h3>
+        <p><strong>Presenta:</strong> <span id="examUser"></span></p>
+        <p><strong>Fecha:</strong> <span id="examDate"></span></p>
+        <div class="progress-wrap">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <p class="muted"><span id="progressText">0/0 respondidas</span></p>
+      </div>
+
+      <div class="panel card">
+        <h3>Preguntas</h3>
+        <div id="palette" class="palette"></div>
+        <small class="muted">Azul: actual • Verde: respondida • Gris: pendiente</small>
+      </div>
+
+      <div class="panel card">
+        <button id="btnSummary" class="btn outline full">Revisar y enviar</button>
+        <a id="pdfLink" class="btn hidden full" href="#" target="_blank">Descargar certificado (PDF)</a>
+      </div>
+    </aside>
+
+    <!-- Contenido principal -->
+    <section class="exam-main">
+      <div id="questionCard" class="card question-card">
+        <!-- Aquí se renderiza la pregunta actual -->
+      </div>
+
+      <div class="exam-actions">
+        <button id="btnPrev" class="btn outline">← Anterior</button>
+        <span class="muted" id="pager">Pregunta 1/8</span>
+        <button id="btnNext" class="btn">Siguiente →</button>
+      </div>
+
+      <div class="exam-actions end">
+        <button id="btnSubmit" class="btn danger">Enviar ahora</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2025 CodeCert MX.</p>
+  </footer>
+
+  <script type="module">
+    import { mount } from "./js/examen.js";
+    import { renderAuthUI, openLoginModal, doLogout } from "./js/auth.js";
+    renderAuthUI();
+    document.getElementById("btnLogin").addEventListener("click", openLoginModal);
+    document.getElementById("btnLogout").addEventListener("click", doLogout);
+
+    const saved = sessionStorage.getItem("user");
+    if (saved) document.getElementById("userTag").textContent = JSON.parse(saved).account;
+    document.getElementById("examDate").textContent = new Date().toLocaleDateString();
+    mount();
+  </script>
+</body>
+</html>

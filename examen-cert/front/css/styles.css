@@ -1,0 +1,274 @@
+:root {
+  --bg: #0f172a;
+  --panel: #111827;
+  --card: #151c2f;
+  --text: #e5e7eb;
+  --muted: #93a3b8;
+  --border: #23304d;
+  --primary: #38bdf8;
+  --accent: #a78bfa;
+  --ok: #22c55e;
+  --warn: #f59e0b;
+  --danger: #ef4444;
+}
+
+/* === RESET === */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Inter, system-ui, Segoe UI, Arial;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* === HEADER === */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.site-header.glass {
+  backdrop-filter: saturate(1.2) blur(6px);
+  background: rgba(17, 24, 39, 0.8);
+}
+
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.logo {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+.slogan {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.menu {
+  display: flex;
+  gap: 16px;
+}
+.menu a {
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+.menu a.active,
+.menu a:hover {
+  background: rgba(56, 189, 248, 0.15);
+}
+
+/* === AUTH BOX === */
+.auth-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Estado inicial: ocultos */
+.auth-box .btn {
+  display: none;
+}
+
+/* Solo el visible tendrá .show */
+.auth-box .btn.show {
+  display: inline-block;
+}
+
+/* ✨ Efecto pulse para Login */
+.auth-box #btnLogin.btn.show {
+  background: linear-gradient(135deg, var(--primary), #60a5fa);
+  color: #001018;
+  font-weight: 600;
+  border: none;
+  padding: 6px 16px;
+  border-radius: 8px;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+  animation: pulseLogin 2.4s ease-in-out infinite;
+  transition: all 0.3s ease;
+}
+.auth-box #btnLogin.btn.show:hover {
+  background: linear-gradient(135deg, var(--accent), #7c3aed);
+  color: #fff;
+  box-shadow: 0 0 18px rgba(167, 139, 250, 0.6);
+  animation: none;
+}
+
+/* 🔹 Animación de brillo suave */
+@keyframes pulseLogin {
+  0% {
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.3);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 22px rgba(56, 189, 248, 0.65);
+    transform: scale(1.04);
+  }
+  100% {
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.3);
+    transform: scale(1);
+  }
+}
+
+/* Estilo del botón Logout */
+.auth-box #btnLogout.btn.show {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+.auth-box #btnLogout.btn.show:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* === CONTENEDORES === */
+.container {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+.muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.hidden {
+  display: none;
+}
+
+/* === BOTONES GENERALES === */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, #1f2937, #0f172a);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.btn.outline {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+/* === HERO === */
+.hero {
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-image: url("../images/hero.jpg");
+  background-size: cover;
+  background-position: center;
+}
+.hero .hero-content {
+  background: rgba(0, 0, 0, 0.35);
+  padding: 24px;
+  border-radius: 14px;
+}
+
+/* === EXAM === */
+.bg-exam {
+  background: radial-gradient(
+      1200px 600px at 80% -20%,
+      rgba(167, 139, 250, 0.12),
+      transparent
+    ),
+    radial-gradient(
+      900px 500px at -20% 120%,
+      rgba(56, 189, 248, 0.14),
+      transparent
+    ),
+    url("../images/background.png");
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+/* === FOOTER === */
+.site-footer {
+  border-top: 1px solid var(--border);
+  margin-top: 40px;
+  padding: 20px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* === LOGIN MODAL === */
+.swal2-popup.login-modal {
+  overflow-x: hidden !important;
+  overflow-y: visible !important; /* evita scroll */
+  width: 480px !important;
+  max-width: 90vw;
+  padding: 2em 2.5em;
+  border-radius: 18px;
+  background: #1e293b;
+  color: #e2e8f0;
+  box-shadow: 0 0 25px rgba(56, 189, 248, 0.3);
+}
+.swal2-title {
+  font-weight: 700;
+}
+.swal2-input {
+  background: #0f172a !important;
+  border: 1px solid #334155 !important;
+  color: #e2e8f0 !important;
+  border-radius: 10px;
+}
+.swal2-styled.swal2-confirm {
+  background: #6366f1 !important;
+}
+.swal2-styled.swal2-cancel {
+  background: #475569 !important;
+}
+
+/* === RESPONSIVO === */
+@media (max-width: 920px) {
+  .exam-grid {
+    grid-template-columns: 1fr;
+  }
+}

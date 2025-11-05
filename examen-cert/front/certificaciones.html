@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeCert MX — Certificaciones</title>
+  <link rel="icon" href="images/favicon.ico">
+  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <img src="images/logo.png" alt="logo" class="logo">
+      <div>
+        <h1>CodeCert MX</h1>
+        <p class="slogan">Certifica tu talento hoy</p>
+      </div>
+    </div>
+    <nav class="menu">
+      <a href="index.html">Inicio</a>
+      <a href="certificaciones.html" class="active">Certificaciones</a>
+      <a href="contacto.html">Contacto</a>
+      <a href="nosotros.html">Nosotros</a>
+    </nav>
+    <div class="auth-box">
+      <span>Usuario: <strong id="userTag">Invitado</strong></span>
+      <button id="btnLogin" class="btn">Login</button>
+      <button id="btnLogout" class="btn outline hidden">Logout</button>
+      <a class="social" href="https://www.instagram.com/codecertmx/" target="_blank">IG</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Nuestras certificaciones</h2>
+    <p>Solo una está activa (JavaScript). Las otras muestran fecha de disponibilidad.</p>
+    <div id="certs" class="cards"></div>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2025 CodeCert MX.</p>
+  </footer>
+
+  <script type="module">
+    import { renderAuthUI, openLoginModal, doLogout } from "./js/auth.js";
+    import { renderCerts } from "./js/certificaciones.js";
+    renderAuthUI();
+    document.getElementById("btnLogin").addEventListener("click", openLoginModal);
+    document.getElementById("btnLogout").addEventListener("click", doLogout);
+    renderCerts();
+  </script>
+</body>
+</html>
